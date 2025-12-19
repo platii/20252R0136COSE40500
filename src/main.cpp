@@ -21,7 +21,8 @@ int main() {
     std::cout << "  1) Bubble sort\n";
     std::cout << "  2) Selection sort\n";
     std::cout << "  3) Insertion sort\n";
-    std::cout << "Select (1-3): ";
+    std::cout << "  4) Merge sort\n";
+    std::cout << "Select (1-4): ";
 
     int choice = 0;
     if (!(std::cin >> choice)) {
@@ -40,8 +41,9 @@ int main() {
         case 1: fn = bubble_sort;    name = "Bubble"; break;
         case 2: fn = selection_sort; name = "Selection"; break;
         case 3: fn = insertion_sort; name = "Insertion"; break;
+        case 4: fn = merge_sort;     name = "Merge"; break;
         default:
-            std::cout << "Choice must be 1-3.\n";
+            std::cout << "Choice must be 1-4.\n";
             return 0;
     }
 
