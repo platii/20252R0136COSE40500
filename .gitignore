@@ -1,0 +1,11 @@
+﻿# build outputs
+sortbench.exe
+sortbench
+*.exe
+*.out
+
+# VS Code
+.vscode/
+
+# misc
+.DS_Store
