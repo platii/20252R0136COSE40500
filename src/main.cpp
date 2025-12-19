@@ -1,16 +1,13 @@
 ﻿#include <iostream>
 #include "utils.h"
 #include "sorts.h"
+#include "bench.h"
 
 int main() {
-    auto v = make_random_vector(20, 0, 99, 42);
-    std::cout << "Before: ";
-    print_vector(v);
+    auto base = make_random_vector(2000, 0, 100000, 42);
 
-    bubble_sort(v);
+    auto r = benchmark_sort(base, bubble_sort);
+    std::cout << "Bubble sort: " << r.microseconds << " us, sorted=" << (r.sorted ? "yes" : "no") << "\n";
 
-    std::cout << "After : ";
-    print_vector(v);
-    std::cout << "Sorted? " << (is_sorted_non_decreasing(v) ? "yes" : "no") << "\n";
     return 0;
 }
