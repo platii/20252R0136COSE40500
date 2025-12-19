@@ -22,7 +22,8 @@ int main() {
     std::cout << "  2) Selection sort\n";
     std::cout << "  3) Insertion sort\n";
     std::cout << "  4) Merge sort\n";
-    std::cout << "Select (1-4): ";
+    std::cout << "  5) Quick sort\n";
+    std::cout << "Select (1-5): ";
 
     int choice = 0;
     if (!(std::cin >> choice)) {
@@ -42,8 +43,9 @@ int main() {
         case 2: fn = selection_sort; name = "Selection"; break;
         case 3: fn = insertion_sort; name = "Insertion"; break;
         case 4: fn = merge_sort;     name = "Merge"; break;
+        case 5: fn = quick_sort;     name = "Quick"; break;
         default:
-            std::cout << "Choice must be 1-4.\n";
+            std::cout << "Choice must be 1-5.\n";
             return 0;
     }
 

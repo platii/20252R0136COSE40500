@@ -62,3 +62,42 @@ void merge_sort(std::vector<int>& a) {
     std::vector<int> tmp(a.size());
     merge_sort_impl(a, tmp, 0, a.size());
 }
+
+static int median_of_three(int a, int b, int c) {
+    if ((a <= b && b <= c) || (c <= b && b <= a)) return b;
+    if ((b <= a && a <= c) || (c <= a && a <= b)) return a;
+    return c;
+}
+
+static void quick_sort_impl(std::vector<int>& a, int lo, int hi) {
+    while (lo < hi) {
+        const int mid = lo + (hi - lo) / 2;
+        const int pivot = median_of_three(a[lo], a[mid], a[hi]);
+
+        int i = lo;
+        int j = hi;
+        while (i <= j) {
+            while (a[i] < pivot) ++i;
+            while (a[j] > pivot) --j;
+            if (i <= j) {
+                std::swap(a[i], a[j]);
+                ++i;
+                --j;
+            }
+        }
+
+        // Recurse on smaller partition first (reduces max recursion depth)
+        if (j - lo < hi - i) {
+            if (lo < j) quick_sort_impl(a, lo, j);
+            lo = i;
+        } else {
+            if (i < hi) quick_sort_impl(a, i, hi);
+            hi = j;
+        }
+    }
+}
+
+void quick_sort(std::vector<int>& a) {
+    if (a.empty()) return;
+    quick_sort_impl(a, 0, static_cast<int>(a.size()) - 1);
+}
